@@ -1,0 +1,27 @@
+[
+  { "key": "toy_cooldown_min",        "scope": "owner", "default": 30,      "allowed": { "min": 5, "max": 240 },
+    "description": "Minutes the toy must rest after an activation." },
+  { "key": "quiet_hours_start",       "scope": "owner", "default": "22:00", "allowed": { "pattern": "HH:MM" },
+    "description": "Local time when quiet hours begin (no activations)." },
+  { "key": "quiet_hours_end",         "scope": "owner", "default": "07:00", "allowed": { "pattern": "HH:MM" },
+    "description": "Local time when quiet hours end." },
+  { "key": "daily_activation_limit",  "scope": "owner", "default": 10,      "allowed": { "min": 0, "max": 50 },
+    "description": "Maximum toy activations per local day." },
+  { "key": "timezone",                "scope": "owner", "default": "America/New_York", "allowed": { "format": "IANA" },
+    "description": "Household time zone used for quiet hours and daily limits." },
+
+  { "key": "confidence_threshold",    "scope": "team",  "default": 0.5,     "allowed": { "min": 0.0, "max": 1.0 },
+    "description": "Detections below this confidence are ignored." },
+  { "key": "start_debounce_s",        "scope": "team",  "default": 2,       "allowed": { "min": 0, "max": 30 },
+    "description": "Seconds a behaviour must persist before a session starts." },
+  { "key": "end_grace_s",             "scope": "team",  "default": 8,       "allowed": { "min": 5, "max": 10 },
+    "description": "Seconds a behaviour may be missing before a session ends." },
+  { "key": "message_rate_hz",         "scope": "team",  "default": 5,       "allowed": { "min": 1, "max": 30 },
+    "description": "Detection messages per second the vision process sends." },
+  { "key": "play_area",               "scope": "team",  "default": [0.55, 0.45, 0.95, 0.95], "allowed": { "min": 0.0, "max": 1.0 },
+    "description": "Normalized play-area box [x1, y1, x2, y2] in the camera view." },
+  { "key": "toy_observation_window_s","scope": "team",  "default": 60,      "allowed": { "min": 10, "max": 600 },
+    "description": "Seconds after activation the response monitor watches for play." },
+  { "key": "toy_engaged_within_s",    "scope": "team",  "default": 15,      "allowed": { "min": 1, "max": 300 },
+    "description": "Play starting within this many seconds counts as engaged; later (inside the window) is delayed." }
+]

@@ -1,0 +1,6 @@
+[
+  { "id": 1, "key": "eating_drinking", "label": "Eating / drinking",  "color": "#F59E0B", "enabled": true },
+  { "id": 2, "key": "resting",         "label": "Sleeping / lounging", "color": "#6366F1", "enabled": true },
+  { "id": 3, "key": "playing",         "label": "Playing",             "color": "#10B981", "enabled": true },
+  { "id": 4, "key": "toy_interaction", "label": "Toy interaction",     "color": "#EC4899", "enabled": true }
+]
