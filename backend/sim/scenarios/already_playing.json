@@ -1,0 +1,18 @@
+{
+  "name": "cat_already_playing",
+  "description": "Synthetic input; context rules should prevent unnecessary toy activation.",
+  "detections": [
+    {
+      "captured_at": "2026-12-01T14:00:00Z",
+      "activity": "playing",
+      "confidence": 0.93,
+      "near_toy": true
+    },
+    {
+      "captured_at": "2026-12-01T14:00:02Z",
+      "activity": "playing",
+      "confidence": 0.95,
+      "near_toy": true
+    }
+  ]
+}

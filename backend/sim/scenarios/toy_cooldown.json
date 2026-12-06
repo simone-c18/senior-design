@@ -1,0 +1,18 @@
+{
+  "name": "toy_on_cooldown",
+  "description": "Synthetic input; safety rules should prevent activation during cooldown.",
+  "detections": [
+    {
+      "captured_at": "2026-12-01T15:00:00Z",
+      "activity": "lounging",
+      "confidence": 0.89,
+      "near_toy": true
+    },
+    {
+      "captured_at": "2026-12-01T15:00:02Z",
+      "activity": "lounging",
+      "confidence": 0.92,
+      "near_toy": true
+    }
+  ]
+}

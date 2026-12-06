@@ -1,0 +1,24 @@
+{
+  "name": "cat_near_toy_after_no_recent_play",
+  "description": "Synthetic input only; not a model prediction or a guarantee that the toy should activate.",
+  "detections": [
+    {
+      "captured_at": "2026-12-01T13:05:12Z",
+      "activity": "walking",
+      "confidence": 0.82,
+      "near_toy": true
+    },
+    {
+      "captured_at": "2026-12-01T13:05:14Z",
+      "activity": "lounging",
+      "confidence": 0.91,
+      "near_toy": true
+    },
+    {
+      "captured_at": "2026-12-01T13:05:16Z",
+      "activity": "lounging",
+      "confidence": 0.88,
+      "near_toy": true
+    }
+  ]
+}
