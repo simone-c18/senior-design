@@ -1,32 +1,32 @@
-CREATE TABLE user (
+CREATE TABLE User (
     id              INTEGER PRIMARY KEY AUTOINCREMENT,
     username        VARCHAR(64) NOT NULL
 );
 
-CREATE TABLE settings (
+CREATE TABLE Settings (
     settingsId              INTEGER PRIMARY KEY AUTOINCREMENT,
-    userId                  INTEGER FOREIGN KEY REFERENCES user(id),
+    userId                  INTEGER REFERENCES User(id),
     autoplayEnabled         BOOLEAN NOT NULL,
     playDuration            INTEGER NOT NULL,
     activitySensitivity     VARCHAR(16) NOT NULL,
-    FOREIGN KEY (userId)    REFERENCES user(id)
+    FOREIGN KEY (userId)    REFERENCES User(id)
 );
 
-CREATE TABLE pet (
+CREATE TABLE Pet (
     petId                   INTEGER PRIMARY KEY AUTOINCREMENT,
-    userId                  INTEGER FOREIGN KEY REFERENCES user(id),
+    userId                  INTEGER REFERENCES User(id),
     name                    VARCHAR(64) NOT NULL,
     birthday                DATE NOT NULL,
     description             TEXT NOT NULL,
 
-    FOREIGN KEY (userId)    REFERENCES user(id)
+    FOREIGN KEY (userId)    REFERENCES User(id)
 );
 
-CREATE TABLE activity 
+CREATE TABLE Activity 
 (
     activityId              INTEGER PRIMARY KEY AUTOINCREMENT,
-    petId                   INTEGER FOREIGN KEY REFERENCES pet(petId),
-    modelVersionId          INTEGER FOREIGN KEY REFERENCES modelVersion(modelVersionId),
+    petId                   INTEGER REFERENCES Pet(petId),
+    modelVersionId          INTEGER REFERENCES ModelVersion(modelVersionId),
     activityType            VARCHAR(32) NOT NULL,
     startTime               TIMESTAMP NOT NULL,
     endTime                 TIMESTAMP NOT NULL,
@@ -35,11 +35,11 @@ CREATE TABLE activity
     confidenceScore         FLOAT NOT NULL,
     referenceFrame          INTEGER NOT NULL,
 
-    FOREIGN KEY (petId)     REFERENCES pet(petId),
-    FOREIGN KEY (modelVersionId) REFERENCES modelVersion(modelVersionId)
+    FOREIGN KEY (petId)     REFERENCES Pet(petId),
+    FOREIGN KEY (modelVersionId) REFERENCES ModelVersion(modelVersionId)
 );
 
-CREATE TABLE modelVersion 
+CREATE TABLE ModelVersion 
 (
     modelVersionId          INTEGER PRIMARY KEY AUTOINCREMENT,
     versionName             VARCHAR(32) NOT NULL,
@@ -48,31 +48,31 @@ CREATE TABLE modelVersion
     description             TEXT NOT NULL
 );
 
-CREATE TABLE decisionLog
+CREATE TABLE DecisionLog
 (
     decisionLogId                   INTEGER PRIMARY KEY AUTOINCREMENT,
-    petId                           INTEGER FOREIGN KEY REFERENCES pet(petId),
-    activityId                      INTEGER FOREIGN KEY REFERENCES activity(activityId),
-    modelVersionId                  INTEGER FOREIGN KEY REFERENCES modelVersion(modelVersionId),
+    petId                           INTEGER REFERENCES Pet(petId),
+    activityId                      INTEGER REFERENCES Activity(activityId),
+    modelVersionId                  INTEGER REFERENCES ModelVersion(modelVersionId),
     timestamp                       DATETIME NOT NULL,
     decision                        VARCHAR(32) NOT NULL,
 
-    FOREIGN KEY (modelVersionId)    REFERENCES modelVersion(modelVersionId),
-    FOREIGN KEY (petId)             REFERENCES pet(petId),
-    FOREIGN KEY (activityId)        REFERENCES activity(activityId)
+    FOREIGN KEY (modelVersionId)    REFERENCES ModelVersion(modelVersionId),
+    FOREIGN KEY (petId)             REFERENCES Pet(petId),
+    FOREIGN KEY (activityId)        REFERENCES Activity(activityId)
 );
 
-CREATE TABLE toyActivation
+CREATE TABLE ToyActivation
 (
     activationId                    INTEGER PRIMARY KEY AUTOINCREMENT,
-    decisionLogId                   INTEGER FOREIGN KEY REFERENCES decisionLog(decisionLogId),
+    decisionLogId                   INTEGER REFERENCES DecisionLog(decisionLogId),
     startTime                       TIMESTAMP NOT NULL,
     endTime                         TIMESTAMP NOT NULL,
     status                          VARCHAR(32) NOT NULL,
     activationType                  VARCHAR(32) NOT NULL,
 
-    FOREIGN KEY (activationId)      REFERENCES toyActivation(activationId),
-    FOREIGN KEY (decisionLogId)     REFERENCES decisionLog(decisionLogId)
+    FOREIGN KEY (activationId)      REFERENCES ToyActivation(activationId),
+    FOREIGN KEY (decisionLogId)     REFERENCES DecisionLog(decisionLogId)
 );
 
 

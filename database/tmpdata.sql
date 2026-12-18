@@ -124,3 +124,8 @@ VALUES
     'completed',
     'automatic'
 );
+
+
+
+-- This is an example data set usually youll have to create inserts as data comes in from the app.
+-- This is just to show how the tables are related and how to insert data into them.
