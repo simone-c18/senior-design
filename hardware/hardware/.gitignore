@@ -1,0 +1,30 @@
+# Secrets: never commit passwords, Wi-Fi details, keys or tokens
+.env
+*.env
+*.pem
+*.key
+id_ed25519*
+
+# Camera footage and datasets: privacy, keep out of the repo
+*.mp4
+*.h264
+*.mjpeg
+data/
+datasets/
+captures/
+
+# Model files: too large, link to them instead
+*.hef
+*.pt
+*.onnx
+
+# Python and system junk
+__pycache__/
+*.pyc
+venv/
+.venv/
+.DS_Store
+
+# SD card backups: full copies of the Pi, including login details
+*.img
+*.img.gz
